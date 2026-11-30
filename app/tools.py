@@ -126,3 +126,23 @@ def search_graph(query: str) -> str:
         return json.dumps({"error": str(e)}, ensure_ascii=False)
     except APIError as e:
         return json.dumps({"error": api_error_message(e.code)}, ensure_ascii=False)
+
+def make_quiz(lecture: int) -> str:
+    """指定した講義回の復習クイズを作成する。lecture は1〜6。"""
+
+    if lecture < 1 or lecture > 6:
+        return (
+            f"エラー：第{lecture}回の講義は存在しません。"
+            "講義回数は1〜6の範囲で指定してください。"
+        )
+
+    quizzes = {
+        1: "AIエージェントとは何ですか？",
+        2: "プロンプト設計で重要なことは何ですか？",
+        3: "ツールを利用するメリットは何ですか？",
+        4: "AIエージェントの動作を改善する方法は何ですか？",
+        5: "資料検索を改善する方法は何ですか？",
+        6: "MCPサーバーを利用するメリットは何ですか？",
+    }
+
+    return f"第{lecture}回の復習クイズ：{quizzes[lecture]}"
